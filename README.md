@@ -33,7 +33,6 @@ Most people don't realize that sharing a photo from their phone can reveal their
 Clean your photos before sharing:
 
 - One-click removal of all metadata (GPS, camera info, timestamps)
-- Selective stripping — keep orientation but remove location
 - Before/after comparison showing exactly what was removed
 
 ### Compress & Convert

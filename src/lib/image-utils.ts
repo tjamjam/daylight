@@ -41,10 +41,7 @@ export async function getImageDimensions(file: File): Promise<{ width: number; h
   return { width: img.width, height: img.height };
 }
 
-export async function stripMetadata(
-  file: File,
-  _options?: { keepOrientation?: boolean }
-): Promise<Blob> {
+export async function stripMetadata(file: File): Promise<Blob> {
   const img = await loadImage(file);
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -58,6 +55,8 @@ export async function stripMetadata(
 
   ctx.drawImage(img, 0, 0);
 
+  const type = file.type === 'image/png' || file.type === 'image/webp' ? file.type : 'image/jpeg';
+
   return new Promise((resolve, reject) => {
     canvas.toBlob(
       (blob) => {
@@ -67,7 +66,7 @@ export async function stripMetadata(
           reject(new Error('Failed to create blob'));
         }
       },
-      'image/jpeg',
+      type,
       0.95
     );
   });
