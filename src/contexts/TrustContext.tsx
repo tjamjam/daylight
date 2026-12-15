@@ -19,9 +19,13 @@ interface TrustContextType {
 
 const TrustContext = createContext<TrustContextType | undefined>(undefined);
 
+// The only outbound request Daylight allows: Umami's visit counter (page path, referrer, screen size, never file data)
+const ANALYTICS_ENDPOINT = 'https://cloud.umami.is/api/send';
+
 function isExternal(url: string): boolean {
   try {
     const parsed = new URL(url, window.location.origin);
+    if (parsed.origin + parsed.pathname === ANALYTICS_ENDPOINT) return false;
     if (parsed.protocol === 'ws:' || parsed.protocol === 'wss:') return false;
     if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') return false;
     return parsed.origin !== window.location.origin;

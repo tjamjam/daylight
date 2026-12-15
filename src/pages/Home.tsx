@@ -73,10 +73,10 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              Zero network requests
+              Your photos are never sent
             </h2>
             <p className="text-zinc-400">
-              Your images never leave this device. Verify it below, or turn off your Wi-Fi — everything still works.
+              Your images never leave this device. We count visits with Umami (page and referrer only, never your files). Verify it below, or turn off your Wi-Fi — everything still works.
             </p>
           </div>
 

@@ -81,13 +81,13 @@ export default function NetworkMonitor() {
             <span className="text-zinc-500">$</span> Patching XMLHttpRequest.open — intercepting outbound requests
           </p>
           <p className="text-zinc-400 mb-3">
-            <span className="text-zinc-500">$</span> Firewall active. All external requests will be blocked.
+            <span className="text-zinc-500">$</span> Firewall active. All external requests will be blocked, except Umami's visit counter (no file data).
           </p>
 
           {blockedRequests.length === 0 ? (
             <>
               <p className="text-zinc-500 mb-1">
-                &nbsp;&nbsp;0 outbound requests attempted.
+                &nbsp;&nbsp;0 blocked requests.
               </p>
               <p className="text-zinc-500 mb-1">
                 &nbsp;&nbsp;Process images above — nothing will leave your browser.
@@ -116,7 +116,7 @@ export default function NetworkMonitor() {
         <Terminal className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
         <p className="text-sm text-zinc-300">
           Daylight patches <code className="text-amber-500/80 bg-zinc-800 px-1 py-0.5 rounded text-xs">window.fetch</code> and <code className="text-amber-500/80 bg-zinc-800 px-1 py-0.5 rounded text-xs">XMLHttpRequest</code> to
-          block all external requests before they leave your browser. Click "Test it" to try — it gets blocked.
+          block all external requests before they leave your browser, except the anonymous visit count sent to Umami. Click "Test it" to try — it gets blocked.
         </p>
       </div>
     </div>

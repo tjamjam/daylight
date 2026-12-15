@@ -18,7 +18,7 @@ export default function Layout() {
       <footer className="border-t border-zinc-800 mt-12">
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
           <p className="text-sm text-zinc-400">
-            100% client-side. No servers.
+            100% client-side. No servers. Visits are counted, photos are never sent.
           </p>
           <a
             href="https://github.com"
