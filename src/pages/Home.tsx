@@ -76,7 +76,7 @@ export default function Home() {
               Zero network requests
             </h2>
             <p className="text-zinc-400">
-              Your images never leave this device. Verify it below, or turn off your Wi-Fi — everything still works.
+              Your images never leave this device. Verify it below, or turn off your Wi-Fi — everything still works. The only exception is the optional Privacy Audit map, which contacts OpenStreetMap only if you click to show it.
             </p>
           </div>
 
