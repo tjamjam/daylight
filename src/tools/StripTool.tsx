@@ -16,13 +16,6 @@ export default function StripTool() {
   const [cleanedBlob, setCleanedBlob] = useState<Blob | null>(null);
   const { incrementPhotosProcessed } = useTrust();
 
-  const [options, setOptions] = useState({
-    removeGps: true,
-    removeCamera: true,
-    removeTimestamps: true,
-    keepOrientation: true,
-  });
-
   const handleFileSelect = async (selectedFile: File) => {
     setFile(selectedFile);
     setCleanedBlob(null);
@@ -44,7 +37,7 @@ export default function StripTool() {
 
     setProcessing(true);
     try {
-      const blob = await stripMetadata(file, { keepOrientation: options.keepOrientation });
+      const blob = await stripMetadata(file);
       setCleanedBlob(blob);
     } catch (error) {
       console.error('Error cleaning image:', error);
@@ -55,7 +48,9 @@ export default function StripTool() {
 
   const handleDownload = () => {
     if (!cleanedBlob || !file) return;
-    const filename = `cleaned_${file.name}`;
+    const ext = { 'image/png': 'png', 'image/webp': 'webp' }[cleanedBlob.type] ?? 'jpg';
+    const base = file.name.replace(/\.[^.]*$/, '');
+    const filename = `cleaned_${base}.${ext}`;
     downloadFile(cleanedBlob, filename);
   };
 
@@ -231,49 +226,6 @@ export default function StripTool() {
                 <p className="text-sm text-zinc-300">Similar (metadata is small)</p>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Options */}
-        <div className="bg-zinc-800 border border-zinc-700 rounded-xl p-6 mb-6">
-          <h3 className="text-xl font-bold text-white mb-4">Cleaning Options</h3>
-          <div className="space-y-3">
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={options.removeGps}
-                onChange={(e) => setOptions({ ...options, removeGps: e.target.checked })}
-                className="w-5 h-5 rounded border-zinc-600 text-amber-500 focus:ring-amber-500"
-              />
-              <span className="text-zinc-300">Remove GPS location data</span>
-            </label>
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={options.removeCamera}
-                onChange={(e) => setOptions({ ...options, removeCamera: e.target.checked })}
-                className="w-5 h-5 rounded border-zinc-600 text-amber-500 focus:ring-amber-500"
-              />
-              <span className="text-zinc-300">Remove camera information</span>
-            </label>
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={options.removeTimestamps}
-                onChange={(e) => setOptions({ ...options, removeTimestamps: e.target.checked })}
-                className="w-5 h-5 rounded border-zinc-600 text-amber-500 focus:ring-amber-500"
-              />
-              <span className="text-zinc-300">Remove timestamps</span>
-            </label>
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={options.keepOrientation}
-                onChange={(e) => setOptions({ ...options, keepOrientation: e.target.checked })}
-                className="w-5 h-5 rounded border-zinc-600 text-amber-500 focus:ring-amber-500"
-              />
-              <span className="text-zinc-300">Keep image orientation (recommended)</span>
-            </label>
           </div>
         </div>
 
