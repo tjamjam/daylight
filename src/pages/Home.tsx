@@ -76,7 +76,7 @@ export default function Home() {
               Your photos are never sent
             </h2>
             <p className="text-zinc-400">
-              Your images never leave this device. We count visits with Umami (page and referrer only, never your files). Verify it below, or turn off your Wi-Fi — everything still works.
+              Your images never leave this device. We count visits with Umami (page and referrer only, never your files). Verify it below, or turn off your Wi-Fi — everything still works. The only other exception is the optional Privacy Audit map, which contacts OpenStreetMap only if you click to show it.
             </p>
           </div>
 

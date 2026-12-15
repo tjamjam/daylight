@@ -4,6 +4,9 @@ import { ScanSearch, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react'
 import { Link } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
 import FileDropzone from '../components/FileDropzone';
 import ToolHeader from '../components/ToolHeader';
@@ -14,9 +17,9 @@ import { useTrust } from '../contexts/TrustContext';
 // Fix for default marker icons in Leaflet
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
 });
 
 export default function AuditTool() {
@@ -24,10 +27,12 @@ export default function AuditTool() {
   const [metadata, setMetadata] = useState<MetadataResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [showRawData, setShowRawData] = useState(false);
+  const [showMap, setShowMap] = useState(false);
   const { incrementPhotosProcessed } = useTrust();
 
   const handleFileSelect = async (selectedFile: File) => {
     setFile(selectedFile);
+    setShowMap(false);
     setLoading(true);
 
     try {
@@ -125,21 +130,35 @@ export default function AuditTool() {
                 </div>
               </div>
             </div>
-            <div className="h-64 rounded-lg overflow-hidden">
-              <MapContainer
-                center={[metadata.gps.lat, metadata.gps.lng]}
-                zoom={13}
-                className="h-full w-full"
-              >
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
-                <Marker position={[metadata.gps.lat, metadata.gps.lng]}>
-                  <Popup>Photo taken here</Popup>
-                </Marker>
-              </MapContainer>
-            </div>
+            {showMap ? (
+              <div className="h-64 rounded-lg overflow-hidden">
+                <MapContainer
+                  center={[metadata.gps.lat, metadata.gps.lng]}
+                  zoom={13}
+                  className="h-full w-full"
+                >
+                  <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  />
+                  <Marker position={[metadata.gps.lat, metadata.gps.lng]}>
+                    <Popup>Photo taken here</Popup>
+                  </Marker>
+                </MapContainer>
+              </div>
+            ) : (
+              <div className="rounded-lg border border-zinc-700 bg-zinc-900 p-4 text-center">
+                <button
+                  onClick={() => setShowMap(true)}
+                  className="bg-amber-500 text-zinc-900 px-4 py-2 rounded-lg font-semibold hover:bg-amber-400 transition-colors"
+                >
+                  Show map (sends this area to OpenStreetMap)
+                </button>
+                <p className="text-sm text-zinc-500 mt-2">
+                  The map is loaded from OpenStreetMap's servers, which can see the approximate area. Nothing is sent unless you click.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
