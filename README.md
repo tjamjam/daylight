@@ -10,9 +10,9 @@ Most image tools upload your photos to their servers. Even the ones that claim t
 
 Daylight is different:
 
-- **Zero network requests.** Open your browser's DevTools Network tab while using Daylight. You'll see nothing. The one exception is the optional Privacy Audit map: if a photo has GPS data, the map loads from OpenStreetMap only after you click "Show map", which sends that area to OpenStreetMap.
+- **Your photos are never sent anywhere.** Open your browser's DevTools Network tab while using Daylight. The only request you'll see is an anonymous visit count (page, referrer, screen size) sent to Umami. It never includes your files, their contents, or their metadata. The one other exception is the optional Privacy Audit map: if a photo has GPS data, the map loads from OpenStreetMap only after you click "Show map", which sends that area to OpenStreetMap.
 - **No servers.** We literally don't have any. Daylight is a static site that runs entirely in your browser using modern web technologies (Canvas API, WebAssembly).
-- **Prove it yourself.** The trust banner at the top of every page shows a live count: photos processed, network requests made (always 0), and data uploaded (always 0 bytes).
+- **Prove it yourself.** The trust banner at the top of every page shows a live count: photos processed, photo data uploaded (always 0 bytes).
 
 ## Tools
 
