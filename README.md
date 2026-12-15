@@ -10,7 +10,7 @@ Most image tools upload your photos to their servers. Even the ones that claim t
 
 Daylight is different:
 
-- **Zero network requests.** Open your browser's DevTools Network tab while using Daylight. You'll see nothing. That's the point.
+- **Zero network requests.** Open your browser's DevTools Network tab while using Daylight. You'll see nothing. The one exception is the optional Privacy Audit map: if a photo has GPS data, the map loads from OpenStreetMap only after you click "Show map", which sends that area to OpenStreetMap.
 - **No servers.** We literally don't have any. Daylight is a static site that runs entirely in your browser using modern web technologies (Canvas API, WebAssembly).
 - **Prove it yourself.** The trust banner at the top of every page shows a live count: photos processed, network requests made (always 0), and data uploaded (always 0 bytes).
 
@@ -20,7 +20,7 @@ Daylight is different:
 
 Drop a photo and see everything that's hidden inside:
 
-- **GPS location** plotted on an interactive map — see exactly where the photo was taken
+- **GPS location** shown as coordinates, with an optional interactive map (loaded from OpenStreetMap only when you click)
 - **Camera info** — make, model, lens, serial number
 - **Timestamps** — when it was taken, when it was last edited
 - **Software** — what app touched this photo
