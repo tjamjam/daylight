@@ -72,6 +72,30 @@ export async function stripMetadata(file: File): Promise<Blob> {
   });
 }
 
+function drawToCanvas(
+  img: HTMLImageElement,
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  mimeType: string
+): void {
+  canvas.width = width;
+  canvas.height = height;
+  // JPEG has no alpha channel, so transparent pixels would encode as black
+  if (mimeType === 'image/jpeg') {
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, width, height);
+  }
+  ctx.drawImage(img, 0, 0, width, height);
+}
+
+export function getResizeOutputType(file: File): { mimeType: string; extension: string } {
+  if (file.type === 'image/png') return { mimeType: 'image/png', extension: 'png' };
+  if (file.type === 'image/webp') return { mimeType: 'image/webp', extension: 'webp' };
+  return { mimeType: 'image/jpeg', extension: 'jpg' };
+}
+
 export async function compressImage(
   file: File,
   quality: number,
@@ -85,12 +109,8 @@ export async function compressImage(
     throw new Error('Failed to get canvas context');
   }
 
-  canvas.width = img.width;
-  canvas.height = img.height;
-
-  ctx.drawImage(img, 0, 0);
-
   const mimeType = format === 'jpeg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
+  drawToCanvas(img, canvas, ctx, img.width, img.height, mimeType);
   const qualityValue = format === 'png' ? 1 : quality / 100;
 
   return new Promise((resolve, reject) => {
@@ -145,10 +165,8 @@ export async function downsizeImage(file: File, settings: DownsizeSettings): Pro
   }
 
   const canvas = document.createElement('canvas');
-  canvas.width = newWidth;
-  canvas.height = newHeight;
   const ctx = canvas.getContext('2d')!;
-  ctx.drawImage(img, 0, 0, newWidth, newHeight);
+  drawToCanvas(img, canvas, ctx, newWidth, newHeight, settings.format);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -212,10 +230,8 @@ export async function resizeImage(
     height = maxHeight;
   }
 
-  canvas.width = width;
-  canvas.height = height;
-
-  ctx.drawImage(img, 0, 0, width, height);
+  const { mimeType } = getResizeOutputType(file);
+  drawToCanvas(img, canvas, ctx, width, height, mimeType);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -226,7 +242,7 @@ export async function resizeImage(
           reject(new Error('Failed to create blob'));
         }
       },
-      'image/jpeg',
+      mimeType,
       0.92
     );
   });
