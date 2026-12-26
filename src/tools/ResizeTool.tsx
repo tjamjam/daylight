@@ -3,7 +3,7 @@ import { Maximize2, Download, Lock, Unlock } from 'lucide-react';
 
 import FileDropzone from '../components/FileDropzone';
 import ToolHeader from '../components/ToolHeader';
-import { resizeImage, formatFileSize, downloadFile, getImageDimensions } from '../lib/image-utils';
+import { resizeImage, getResizeOutputType, formatFileSize, downloadFile, getImageDimensions } from '../lib/image-utils';
 import { useTrust } from '../contexts/TrustContext';
 
 export default function ResizeTool() {
@@ -79,7 +79,7 @@ export default function ResizeTool() {
 
   const handleDownload = () => {
     if (!resizedBlob || !file) return;
-    const filename = file.name.replace(/\.[^/.]+$/, '') + `_${width}x${height}.jpg`;
+    const filename = file.name.replace(/\.[^/.]+$/, '') + `_${width}x${height}.${getResizeOutputType(file).extension}`;
     downloadFile(resizedBlob, filename);
   };
 
